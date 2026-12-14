@@ -1,4 +1,4 @@
-const loveMessage = "Thank you for coming into my life. 🥺 I never expected someone to make me feel this way — the kind where even your simplest smile brightens up my whole day. Thank you for being you, for being real, and for bringing color into days that used to be all gray. I'm not great at expressing my feelings, but I hope you know how much you've impacted me. Thank you for existing. Thank you for being you. 🌸💕";
+const loveMessage = "Thank you for coming into my life, baby. 🥺 I never expected someone to make me feel this way the kind where even your simplest smile brightens up my whole day. Thank you for being you, for being real, and for bringing color into days that used to be all gray. I'm not great at expressing my feelings, but I hope you know how much you've impacted me. You're my favorite person, my safe place, and my biggest blessing. Thank you for existing. Thank you for being mine. Iloveyouu 🌸💕";
 
 // ===== DOM Elements =====
 const envelope = document.getElementById('envelope');
