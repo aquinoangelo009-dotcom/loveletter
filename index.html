@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Para Sayo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Envelope Cover -->
+    <div class="envelope-container" id="envelope" role="button" tabindex="0" aria-label="Buksan ang love letter">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="heart-seal">❤</div>
+        </div>
+        <p class="click-text">Click mo ako 💌</p>
+    </div>
+
+    <!-- Love Letter -->
+    <div class="letter-container hidden" id="letter">
+        <div class="letter">
+            <div class="photo-frame">
+                <img src="baby.jpg" alt="My Crush" id="crushPhoto">
+                <div class="photo-glow"></div>
+            </div>
+            
+            <h1 class="title">Thank You ❤️</h1>
+            
+            <p class="message" id="message"></p>
+            
+            <p class="signature">— Mula sa taong nagpapasalamat sayo 💕</p>
+            
+            <button class="btn-replay" id="btnReplay">🔄 Basahin Ulit</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
