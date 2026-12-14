@@ -316,61 +316,89 @@ body::before {
     transform: translateY(-1px) scale(0.98);
 }
 
-/* ===== Landscape phones (maliit na height) ===== */
+/* ===== Music Toggle Button ===== */
+.music-toggle {
+    position: fixed;
+    top: clamp(12px, 3vw, 20px);
+    right: clamp(12px, 3vw, 20px);
+    z-index: 100;
+    width: clamp(44px, 11vw, 52px);
+    height: clamp(44px, 11vw, 52px);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    background: linear-gradient(135deg, #ff9ec4 0%, #ff6b9d 50%, #e84393 100%);
+    box-shadow:
+        0 8px 20px rgba(232, 67, 147, 0.4),
+        0 3px 8px rgba(232, 67, 147, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(18px, 5vw, 22px);
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    padding: 0;
+}
+
+.music-toggle:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 10px 25px rgba(232, 67, 147, 0.5),
+        0 4px 10px rgba(232, 67, 147, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.music-toggle:active {
+    transform: scale(0.95);
+}
+
+.music-toggle.playing {
+    animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow:
+            0 8px 20px rgba(232, 67, 147, 0.4),
+            0 0 0 0 rgba(255, 107, 157, 0.7);
+    }
+    50% {
+        box-shadow:
+            0 8px 20px rgba(232, 67, 147, 0.4),
+            0 0 0 12px rgba(255, 107, 157, 0);
+    }
+}
+
+/* ===== Landscape phones ===== */
 @media (max-height: 600px) and (orientation: landscape) {
     body {
         align-items: flex-start;
         padding-top: 16px;
         padding-bottom: 16px;
     }
-    .letter {
-        padding: 22px 24px 18px;
-    }
-    .photo-frame {
-        width: 90px;
-        height: 90px;
-        margin-bottom: 12px;
-    }
-    .title {
-        font-size: 28px;
-        margin-bottom: 10px;
-    }
-    .message {
-        font-size: 13px;
-        line-height: 1.6;
-        margin-bottom: 14px;
-        min-height: 40px;
-    }
-    .signature {
-        font-size: 17px;
-        margin-bottom: 14px;
-    }
-    .letter::before {
-        display: none;
-    }
+    .letter { padding: 22px 24px 18px; }
+    .photo-frame { width: 90px; height: 90px; margin-bottom: 12px; }
+    .title { font-size: 28px; margin-bottom: 10px; }
+    .message { font-size: 13px; line-height: 1.6; margin-bottom: 14px; min-height: 40px; }
+    .signature { font-size: 17px; margin-bottom: 14px; }
+    .letter::before { display: none; }
 }
 
-/* ===== Maliit na phone (<= 360px width) ===== */
+/* ===== Small phones ===== */
 @media (max-width: 360px) {
-    .letter {
-        padding: 26px 16px 20px;
-    }
-    .title {
-        font-size: 28px;
-    }
-    .message {
-        font-size: 13.5px;
-        line-height: 1.75;
-    }
-    .signature {
-        font-size: 17px;
-    }
+    .letter { padding: 26px 16px 20px; }
+    .title { font-size: 28px; }
+    .message { font-size: 13.5px; line-height: 1.75; }
+    .signature { font-size: 17px; }
 }
 
-/* ===== Prevent zoom on double-tap sa iOS ===== */
+/* ===== Prevent double-tap zoom on iOS ===== */
 @media (hover: none) and (pointer: coarse) {
     .envelope-container,
-    .btn-replay {
+    .btn-replay,
+    .music-toggle {
         touch-action: manipulation;
     }
 }
