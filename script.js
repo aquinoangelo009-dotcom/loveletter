@@ -1,13 +1,19 @@
-// ===== Love Message (PALITAN MO ITO) =====
-const loveMessage = "Salamat kasi dumating ka sa buhay ko. 🥺 Hindi ko inexpect na may taong magpaparamdam sa akin ng ganito  yung tipong kahit simpleng ngiti mo lang, gumagaan na agad ang araw ko. Salamat sa pagiging ikaw, sa pagiging totoo, at sa pagbibigay ng kulay sa mga araw ko na dati ay puro gray lang. Hindi man ako magaling magsabi ng nararamdaman, pero sana malaman mo na sobrang laki ng naging epekto mo sa akin. Thank you for existing. Thank you for being you. Iloveyou Baby 🌸💕";
+const loveMessage = "Thank you for coming into my life. 🥺 I never expected someone to make me feel this way — the kind where even your simplest smile brightens up my whole day. Thank you for being you, for being real, and for bringing color into days that used to be all gray. I'm not great at expressing my feelings, but I hope you know how much you've impacted me. Thank you for existing. Thank you for being you. 🌸💕";
+
+// ===== DOM Elements =====
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+const messageEl = document.getElementById('message');
+const btnReplay = document.getElementById('btnReplay');
+const heartsBg = document.getElementById('heartsBg');
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+const musicIcon = document.getElementById('musicIcon');
 
 // ===== Floating Hearts Background =====
 function createFloatingHearts() {
-    const container = document.getElementById('heartsBg');
-    if (!container) return;
-    
+    if (!heartsBg) return;
     const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝', '🌸', '✨'];
-    
     setInterval(() => {
         const heart = document.createElement('div');
         heart.className = 'floating-heart';
@@ -15,8 +21,7 @@ function createFloatingHearts() {
         heart.style.left = Math.random() * 100 + '%';
         heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
         heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
-        container.appendChild(heart);
-        
+        heartsBg.appendChild(heart);
         setTimeout(() => heart.remove(), 12000);
     }, 400);
 }
@@ -25,7 +30,6 @@ function createFloatingHearts() {
 function typeWriter(text, element, speed = 50) {
     let i = 0;
     element.textContent = '';
-    
     function type() {
         if (i < text.length) {
             element.textContent += text.charAt(i);
@@ -36,7 +40,33 @@ function typeWriter(text, element, speed = 50) {
     type();
 }
 
-// ===== Open Envelope =====
+// ===== Music Controls =====
+function playMusic() {
+    if (!bgMusic) return;
+    bgMusic.volume = 0.5;
+    bgMusic.play().then(() => {
+        musicToggle.classList.add('playing');
+        musicIcon.textContent = '🔊';
+    }).catch((err) => {
+        console.warn('Music could not play:', err);
+    });
+}
+
+function toggleMusic() {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+            musicToggle.classList.add('playing');
+            musicIcon.textContent = '🔊';
+        }).catch((err) => console.warn('Play failed:', err));
+    } else {
+        bgMusic.pause();
+        musicToggle.classList.remove('playing');
+        musicIcon.textContent = '🔇';
+    }
+}
+
+// ===== Open Letter =====
 let isOpened = false;
 
 function openLetter(event) {
@@ -44,21 +74,16 @@ function openLetter(event) {
         event.preventDefault();
         event.stopPropagation();
     }
-    
     if (isOpened) return;
     isOpened = true;
-    
-    const envelope = document.getElementById('envelope');
-    const letter = document.getElementById('letter');
-    const messageEl = document.getElementById('message');
-    
-    if (!envelope || !letter) return;
-    
+
+    playMusic();
+
     envelope.style.opacity = '0';
     envelope.style.transform = 'scale(0.5) rotate(-10deg)';
     envelope.style.transition = 'all 0.5s ease';
     envelope.style.pointerEvents = 'none';
-    
+
     setTimeout(() => {
         envelope.classList.add('hidden');
         letter.classList.remove('hidden');
@@ -77,18 +102,13 @@ function replayLetter() {
 // ===== Event Listeners =====
 document.addEventListener('DOMContentLoaded', () => {
     createFloatingHearts();
-    
-    const envelope = document.getElementById('envelope');
-    const btnReplay = document.getElementById('btnReplay');
-    
+
     if (envelope) {
         envelope.addEventListener('click', openLetter);
-        
         envelope.addEventListener('touchend', (e) => {
             e.preventDefault();
             openLetter(e);
         });
-        
         envelope.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -96,8 +116,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    
+
     if (btnReplay) {
         btnReplay.addEventListener('click', replayLetter);
+    }
+
+    if (musicToggle) {
+        musicToggle.addEventListener('click', toggleMusic);
+        musicToggle.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            toggleMusic();
+        });
     }
 });
